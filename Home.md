@@ -1,1 +1,2 @@
-![Image](https://files.slack.com/files-pri/T0ABW8E7J-F0ACBR02X/large.png)
+![Image](https://student.labranet.jamk.fi/~G7934/large.png)
+
