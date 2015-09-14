@@ -31,6 +31,10 @@ Alkutilanne (Pre-state): Lauta johon luotu 5 tickettiä.
 PASS: CSV tiedoston lataus onnistui ja tiedosto on ehjä.  
 FAIL: Tiedoston lataus epäonnistui tai ei ollu ehjä.
 
+## Testin tulos
+
+PASS.
+
 # TESTCASE2 (Negaatio)
 
 ## Testitapaus ID : T2
@@ -63,6 +67,10 @@ Alkutilanne (Pre-state): Puhdas juuri luotu lauta.
 
 PASS: CSV tiedoston lataus onnistui ja tiedosto on ehjä.  
 FAIL: Tiedoston lataus epäonnistui tai ei ollu ehjä.
+
+## Testin tulos
+
+PASS.
 
 # TESTCASE3 (Riskipohjainen)
 
@@ -97,3 +105,7 @@ Guest käyttäjä lensi ulos laudalta n. 2 sekunnin kuluttua laudan poistosta.
 
 PASS: Guest käyttäjä ei pystynyt jatkamaan laudan käyttöä.  
 FAIL: Guest käyttäjä pystyi jatkamaan laudan käyttöä.
+
+## Testin tulos
+
+PASS.
