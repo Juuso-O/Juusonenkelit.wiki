@@ -1,4 +1,4 @@
-# TESTCASE1
+# TESTCASE1 (Vaatimuspohjainen)
 
 ## Testitapaus ID : T1
 Testitapauksen suunnittelija: Seppo Taalasmaa  
@@ -7,7 +7,7 @@ Date : 14.09.2015
 ## Testin kuvaus(Topic): Export CSV-muotoon
 
 Vaatimus/Syy: (VaatimusREQID10202)- Pitää saada ladattua ehjä CSV-tiedosto laudasta.  
-Alkutilanne (Pre-state): Lauta johon luoto 5 tickettiä.
+Alkutilanne (Pre-state): Lauta johon luotu 5 tickettiä.
 
 ## Testiaskeleet (Test Steps)
 * Avaa palvelun verkkosivu
@@ -31,7 +31,7 @@ Alkutilanne (Pre-state): Lauta johon luoto 5 tickettiä.
 PASS: CSV tiedoston lataus onnistui ja tiedosto on ehjä.  
 FAIL: Tiedoston lataus epäonnistui tai ei ollu ehjä.
 
-# TESTCASE2
+# TESTCASE2 (Negaatio)
 
 ## Testitapaus ID : T2
 Testitapauksen suunnittelija: Seppo Taalasmaa  
@@ -40,7 +40,7 @@ Date : 14.09.2015
 ## Testin kuvaus(Topic): Lauta jossa 0 tickettiä export CSV-muotoon
 
 Vaatimus/Syy: (VaatimusREQID10202)- Pitää saada ladattua ehjä CSV-tiedosto laudasta.  
-Alkutilanne (Pre-state): Lauta johon luoto 0 tickettiä.
+Alkutilanne (Pre-state): Puhdas juuri luotu lauta.
 
 ## Testiaskeleet (Test Steps)
 * Avaa palvelun verkkosivu
@@ -64,35 +64,36 @@ Alkutilanne (Pre-state): Lauta johon luoto 0 tickettiä.
 PASS: CSV tiedoston lataus onnistui ja tiedosto on ehjä.  
 FAIL: Tiedoston lataus epäonnistui tai ei ollu ehjä.
 
-# TESTCASE2
+# TESTCASE3 (Riskipohjainen)
 
-## Testitapaus ID : T2
+## Testitapaus ID : T3
 Testitapauksen suunnittelija: Seppo Taalasmaa  
 Date : 14.09.2015
 
-## Testin kuvaus(Topic): Lauta jossa 0 tickettiä export CSV-muotoon
+## Testin kuvaus(Topic): Laudan käyttö kun toinen käyttäjä samaan aikaan poistaa laudan.
 
-Vaatimus/Syy: (VaatimusREQID10202)- Pitää saada ladattua ehjä CSV-tiedosto laudasta.  
-Alkutilanne (Pre-state): Lauta johon luoto 0 tickettiä.
+Vaatimus/Syy: (VaatimusREQID10202)- Guest käyttäjä ei saa pystyä jatkamaan laudan käyttöä.  
+Alkutilanne (Pre-state): Laudan omistaja kutsunut Guest käyttäjän omalle laudalleen.
 
 ## Testiaskeleet (Test Steps)
 * Avaa palvelun verkkosivu
 * Kirjaudu sisään ja paina enter
 * Tee uusi lauta.
-* Avaa export ikkuna.
-* Suorita export (paina export nappulaa).
-* Avaa tiedosto ja tarkista CSV tiedosto.
+* Kutsu Guest käyttäjä (Anna linkki laudalle toiselle käyttäjälle).
+* Guest käyttäjä rupeaa muokkaamaan lautaa ja laudan omistaja poistaa sen.
 * Hyväksy / hylkää tulos.
 
 ## Huomioitava testin aikana
 
-    Huomioi: CSV generoituu oikein.
+Huomioi: Mitä tapahtuu kun lauta poistetaan.  
+Huomioi: Viive tapahtuneelle.  
+Huomioi: Tuleeko virheilmoituksia.
 
 ## Testin lopputilanne (End-State)
 
-    Tiedosto ladattu onnistuneesti.
+Guest käyttäjä lensi ulos laudalta n. 2 sekunnin kuluttua laudan poistosta.
 
 ## Testin "tuomio"/tulos (Pass/Fail Criteria):
 
-PASS: CSV tiedoston lataus onnistui ja tiedosto on ehjä.  
-FAIL: Tiedoston lataus epäonnistui tai ei ollu ehjä.
+PASS: Guest käyttäjä ei pystynyt jatkamaan laudan käyttöä.  
+FAIL: Guest käyttäjä pystyi jatkamaan laudan käyttöä.
